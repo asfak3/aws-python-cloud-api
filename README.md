@@ -1,22 +1,54 @@
-
-# AWS Python Cloud API
+# AWS Python Serverless API – Cloud Infrastructure & Security
 
 ## Project Overview
 
-This project demonstrates the development of a simple Python REST-style API designed to run on AWS Lambda.
+This project demonstrates the design and implementation of a serverless Python API using AWS Lambda, Terraform Infrastructure as Code (IaC), and GitHub Actions for continuous integration.
 
-The infrastructure is defined using Terraform, and GitHub Actions automates Python testing and Terraform validation.
-
-The project demonstrates practical cloud engineering concepts, infrastructure as code, automated testing, and CI/CD fundamentals.
+The project focuses on cloud infrastructure automation, IAM permissions, security-conscious configuration, and automated testing.
 
 ## Architecture
 
-- **Python:** Application logic and API endpoints.
-- **AWS Lambda:** Serverless application runtime.
-- **AWS Lambda Function URL:** HTTP access to the API.
-- **Terraform:** Infrastructure as Code.
-- **GitHub Actions:** Continuous Integration pipeline.
-- **Git:** Source control and version management.
+
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[Client] --> B[AWS Lambda Function URL]
+    B --> C[Python API]
+    C --> D[JSON Response]
+
+    E[Terraform] --> F[AWS Infrastructure]
+    F --> G[IAM Execution Role]
+    F --> H[AWS Lambda]
+    H --> I[CloudWatch Logs]
+
+    J[GitHub Repository] --> K[GitHub Actions]
+    K --> L[Python Unit Tests]
+    K --> M[Terraform Validation]
+```
+
+**Request flow:**
+
+Client → AWS Lambda Function URL → Python API → JSON Response
+
+**Infrastructure components:**
+- AWS Lambda – Serverless compute.
+- AWS IAM – Lambda execution role and permissions.
+- Amazon CloudWatch – Logging and monitoring.
+- Terraform – Infrastructure provisioning and management.
+- GitHub Actions – Automated testing and infrastructure validation.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python 3.12 | API development |
+| AWS Lambda | Serverless compute |
+| AWS IAM | Access control |
+| CloudWatch | Logging |
+| Terraform | Infrastructure as Code |
+| GitHub Actions | CI automation |
+| Git | Version control |
 
 ## API Endpoints
 
@@ -24,7 +56,41 @@ The project demonstrates practical cloud engineering concepts, infrastructure as
 |---|---|
 | `/` | Returns application information |
 | `/health` | Returns API health status |
-| `/unknown` | Returns a 404 response |
+| `/unknown` | Returns HTTP 404 |
+
+## Security Considerations
+
+- Configured a dedicated IAM execution role for Lambda.
+- Attached the AWS Lambda basic execution policy for CloudWatch logging.
+- Avoided embedding AWS credentials or secrets in source code.
+- Used Terraform to manage infrastructure configuration.
+- Configured a Lambda Function URL with public access (`NONE` authentication); this is intended for a demonstration and is not suitable for sensitive or production workloads without additional security controls.
+
+## Automated Testing and CI
+
+GitHub Actions automatically runs the following checks when code is pushed to the main branch or a pull request is opened:
+
+1. Python unit tests.
+2. Terraform initialisation.
+3. Terraform configuration validation.
+
+## Running Tests Locally
+
+Run the following command from the project root:
+
+```bash
+py -m unittest discover -s tests -p "test_*.py" -v
+```
+
+## Terraform Validation
+
+```bash
+terraform -chdir=terraform fmt
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+```
+
+These commands validate the infrastructure configuration without deploying AWS resources.
 
 ## Project Structure
 
@@ -36,7 +102,8 @@ aws-python-cloud-api/
 │   └── test_app.py
 ├── terraform/
 │   ├── main.tf
-│   └── outputs.tf
+│   ├── outputs.tf
+│   └── .terraform.lock.hcl
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml
@@ -44,60 +111,27 @@ aws-python-cloud-api/
 └── README.md
 ```
 
-## Run Locally
-
-Run the Python unit tests:
-
-```powershell
-py -m unittest discover -s tests -p "test_*.py" -v
-```
-
-## Terraform Validation
-
-Navigate to the Terraform directory:
-
-```powershell
-cd terraform
-terraform init -backend=false
-terraform fmt
-terraform validate
-```
-
-## CI/CD
-
-GitHub Actions automatically runs:
-
-1. Python unit tests.
-2. Terraform initialisation.
-3. Terraform configuration validation.
-
-## Infrastructure
-
-Terraform defines:
-
-- AWS Lambda function.
-- IAM execution role.
-- AWS Lambda Function URL.
-- AWS provider configuration in the Ireland region (`eu-west-1`).
-
-## Security Considerations
-
-- AWS credentials are not stored in the repository.
-- Terraform state files are excluded from Git.
-- GitHub Actions deployment authentication will use AWS OIDC when deployment is implemented.
-- The demo Function URL is configured for public access and should be protected appropriately before production use.
-
 ## Current Project Status
 
-- Python API implemented.
-- Unit tests implemented and passing.
-- Terraform configuration created and validated.
-- GitHub Actions CI pipeline configured.
-- AWS deployment not yet completed.
+- [x] Python API implemented.
+- [x] Unit tests implemented and passing.
+- [x] Terraform infrastructure configuration created.
+- [x] IAM execution role and logging permissions configured.
+- [x] GitHub Actions CI pipeline configured.
+- [x] Terraform validation successful.
+- [ ] AWS infrastructure deployment.
+- [ ] Authenticated API access and additional production security controls.
+
+**Note:** AWS infrastructure has not yet been deployed. The project currently demonstrates local development, infrastructure configuration, and automated CI validation.
 
 ## Future Improvements
 
-- Implement secure AWS deployment using GitHub Actions and OIDC.
-- Add structured logging and monitoring.
-- Add API authentication and access controls.
-- Add automated security scanning.
+- Configure GitHub Actions deployment using AWS IAM OIDC federation.
+- Implement authenticated API access.
+- Add CloudWatch monitoring and alarms.
+- Introduce Terraform security scanning.
+- Add integration tests for the deployed API.
+
+## Repository
+
+GitHub: https://github.com/asfak3/aws-python-cloud-api
