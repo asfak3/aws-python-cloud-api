@@ -1,0 +1,32 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.aws/
+credentials
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+terraform/lambda_function.zip
+crash.log
+override.tf
+override.tf.json
+
+# Terraform lock file should normally be committed
+# .terraform.lock.hcl
+
+# IDE and operating system
+.vscode/
+.DS_Store
+Thumbs.db
