@@ -1,5 +1,5 @@
 # AWS Python Serverless API – Cloud Infrastructure & Security
-
+![CI Pipeline](https://github.com/asfak3/aws-python-cloud-api/actions/workflows/deploy.yml/badge.svg)
 ## Project Overview
 
 This project demonstrates the design and implementation of a serverless Python API using AWS Lambda, Terraform Infrastructure as Code (IaC), and GitHub Actions for continuous integration.
